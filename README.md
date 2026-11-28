@@ -46,6 +46,7 @@ $: await play('dark-step')
 | Rainbow Arrow（120 BPM，5 轨同播） | `$: await play('rainbow-arrow')` | [songs/rainbow-arrow/full.js](songs/rainbow-arrow/full.js) |
 | Chaos-Night（120 BPM，8 轨） | `$: await play('chaos-night')` | [songs/chaos-night/full.js](songs/chaos-night/full.js) |
 | Black Drop（120 BPM，6 轨，工厂函数写法） | `$: await play('black-drop')` | [songs/black-drop/full.js](songs/black-drop/full.js) |
+| 聚焦 Focus（120 BPM，8 轨，FX + 马林巴铃） | `$: await play('focus')` | [songs/focus/full.js](songs/focus/full.js) |
 
 加新曲目时，在 `songs/<slug>/` 建目录、`index.js` 导出 `song`，然后往这张表加一行。
 
