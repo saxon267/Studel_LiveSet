@@ -7,11 +7,12 @@
 // ============================================================
 
 const { play } = await import(
-  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.7/lib/play.js'
+  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.8/lib/play.js'
 );
 
 $: (await play('focus'))._punchcard();
 
 // 只要声音不要图：$: await play('focus')
 // 绕过缓存：play('focus', 2)  —— 第二个参数就是 ?v=
+
 

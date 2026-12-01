@@ -5,11 +5,12 @@
 // ============================================================
 
 const { play } = await import(
-  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.7/lib/play.js'
+  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.8/lib/play.js'
 );
 
 $: await play('unreal-call');
 
 // 想加上 arp：
-// $: (await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.7/songs/unreal-call/index.js')).withArp
+// $: (await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.8/songs/unreal-call/index.js')).withArp
+
 
