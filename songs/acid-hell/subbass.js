@@ -1,11 +1,13 @@
 // ============================================================
 // ACID HELL — SUBBASS（subbass.js）
 // ------------------------------------------------------------
-// sine 超低音：`- 0 - 0`（隔拍出音）+ fast(2) 加密成四拍律动，
-// .duck(1) 让底鼓一响就压下去，这是全曲的泵感来源。
+// sine 超低音：`- 0 - 0 - 3 - 0`（隔拍出音，第三拍换 3 级）。
+// .duck(1) 让底鼓一响就压下去，是全曲的泵感来源。
 // ============================================================
 
-export const subbass = n(m('- 0 - 0')).s('sine').scale('a1:minor')
-  .fast(2)
-  .release(.6)
-  .duck(1).duckattack(.02).duckdepth(.6);
+export const subbass = stack(
+  n(m('- 0 - 0 - 3 - 0')).s('sine').scale('a1:minor')
+    .fast(1)
+    .release(.6)
+    .duck(1).duckattack(.02).duckdepth(.6),
+);
