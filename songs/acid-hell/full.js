@@ -1,10 +1,14 @@
-const ratchet = register('ratchet', (pat) => pat.sometimes(ply(2)))
+// ============================================================
+// ACID HELL — 单文件完整版（v5）
+// 整段粘进 https://strudel.cc ，Ctrl+Enter 即可播放。
+// 分轨版在 songs/acid-hell/ 下，与这份内容等价。
+// ============================================================
 
 setcpm(120/4)
 //===ACID HELL===
 
 //===DRUM===
-const DRUM1 = stack(
+const DRUM1=stack(
  s("bd").bank("tr707")
   .struct("x - x -")
   .orbit(1),
@@ -55,6 +59,12 @@ const VOX2=stack(
   .delay(.2).room(.6)
   .fast(.5)
 )
+
+const VOX3 = s("numbers:9")
+  .fit()          // 把人声采样对齐当前cycle时长
+  .slice(8, "[2 - 2 - 1 - 3 - - 2 1]") // 切成8份，按这个序列乱序回放
+  .cut(1)         // 防止切片重叠爆音（必加）
+  .gain(.8).delay(.2).room(.6)
 //===PAD===
 const pad1=n("7@2 6#@2")
 const pad2=n("5@2 4@2")
@@ -92,8 +102,8 @@ $: arrange(
   [8,stack(SUB1,BASS1,DRUM1,PAD,VOX1.rev())],
   [4,stack(SUB1,BASS1,DRUM1)],
   [4,stack(SUB1,BASS1,DRUM1,P_PAD)],
-  [2,stack(PAD,VOX2.delay(.4))],
+  [2,stack(PAD,VOX1.delay(.4))],
   [2,stack(VOX2.speed(sine.range(1,0.4).slow(4)))],
-  [16,stack(SUB1,BASS1,DRUM1,VOX1.delay(.8),LEAD1)],
+  [16,stack(SUB1,BASS1.s("z_sawtooth"),DRUM1,VOX3.delay(.8).gain(sine.range(.4,1).slow(2)),LEAD1)],
   [8,stack(SUB1,BASS1,DRUM1)]
 ).scope()

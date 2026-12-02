@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // Chaos-Night — strudel.cc 入口（把本文件整段粘进 REPL 再 Ctrl+Enter）
 // ------------------------------------------------------------
 // 两行：先取 play()，再把曲目交给 REPL 播。
@@ -6,7 +6,7 @@
 // ============================================================
 
 const { play } = await import(
-  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.9/lib/play.js'
+  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.0.10/lib/play.js'
 );
 
 $: (await play('chaos-night')).scope();
