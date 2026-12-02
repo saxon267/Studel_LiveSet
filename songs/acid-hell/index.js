@@ -10,6 +10,10 @@
 //   $: await play('acid-hell')
 //
 // 想要波形：$: (await play('acid-hell')).scope()
+//
+// 另有一版钢琴声部（piano.js，来自另一窗口的 v2 尝试），目前不在编曲里；
+// 想加就在高潮段 stack 里补一个 piano（先取消下面的 import）：
+//   [16, stack(subbass, bass, drum, vox, lead, piano)]
 // ============================================================
 
 import { drum } from './drum.js';
@@ -17,6 +21,7 @@ import { subbass } from './subbass.js';
 import { bass } from './bass.js';
 import { lead } from './lead.js';
 import { vox } from './vocal.js';
+// import { piano } from './piano.js'; // 钢琴版草稿，启用时取消注释
 
 // 120 BPM in 4/4
 setcpm(120 / 4);
