@@ -3,7 +3,6 @@
 // 整段粘进 https://strudel.cc ，Ctrl+Enter 即可播放。
 // 分轨版在 songs/spark-bass/ 下，与这份内容等价。
 // ============================================================
-
 setcpm(120/4)
 //===DRUM===
 const rumbleKick = (beat)=> 
@@ -24,7 +23,7 @@ const drumKit=stack(
 let node_bass1=n("[0 7][0 6][0 5][0 8]")
 let node_bass2=n("[9 - 7? - 0 - 14? -]*4")
 //===BASS===
-const sub= ()=>n("[0 - 0 -]*4").s("sine").scale("a1:minor").release(.5)
+const sub= ()=>n("[0 - 0 -]*4").s("sine").scale("a1:minor").release(.12)
   .duck(1).duckatt(.02).duckdepth(.8)
 const bass= (mnote1,mnote2)=>cat(mnote1,mnote2).s("supersaw").scale("a1:minor")
   .lpf(sine.range(1300,2500).slow(2)).lpq("<10 20 20 10>*8")

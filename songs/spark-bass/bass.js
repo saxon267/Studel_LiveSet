@@ -11,7 +11,7 @@
 export const node_bass1 = n(m('[0 7][0 6][0 5][0 8]'));
 export const node_bass2 = n(m('[9 - 7? - 0 - 14? -]*4'));
 
-export const sub = () => n(m('[0 - 0 -]*4')).s('sine').scale('a1:minor').release(.5)
+export const sub = () => n(m('[0 - 0 -]*4')).s('sine').scale('a1:minor').release(.12)
   .duck(1).duckatt(.02).duckdepth(.8);
 
 export const bass = (mnote1, mnote2) => cat(mnote1, mnote2).s('supersaw').scale('a1:minor')
