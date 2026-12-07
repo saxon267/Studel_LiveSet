@@ -1,8 +1,7 @@
 // ============================================================
-// ACID HELL — 单文件完整版（用户原谱，未改动）
+// ACID HELL — 单文件完整版（v5）
 // 整段粘进 https://strudel.cc ，Ctrl+Enter 即可播放。
-// 分轨版在 songs/acid-hell/ 下，与这份等价，仅把 mini-notation
-// 显式包成 m('...')、把贝斯上的 .scope() 移到 live/ 入口。
+// 分轨版在 songs/acid-hell/ 下，与这份内容等价。
 // ============================================================
 
 setcpm(120/4)
@@ -20,10 +19,11 @@ const DRUM1=stack(
 )
 //===BASS===
 const SUB1= stack(
-  n("- 0 - 0 - 3 - 0").s("sine").scale("a1:minor")
-  .fast(1)
-  .release(.6)
+  n("0 - 0 - 3 - 0 -").s("sine").scale("a1:minor")
+  .fast(2)
+  .release(.01)
   .duck(1).duckattack(.02).duckdepth(.6)
+  .gain(1)
 )
   
 const b1=n("0 7 0 8 0 7 0 9")
@@ -38,7 +38,6 @@ const BASS1=cat(b1,b2,b1,b3).scale("a1:minor").s("sawtooth")
   .duck(1).duckattack(.02).duckdepth(.6)
   .gain(.2)
   .delay(.1).room(.3)
-  .scope()
 //===LEAD===
 const ld1=n("0 7 0 8 7 0 9 0")
 const ld2=n("0 3 0 8 7 0 9 0")
@@ -55,15 +54,56 @@ const VOX1=stack(
   .delay(.2).room(.6)
   .fast(1)
 )
+const VOX2=stack(
+  n("4 3 2 1").s("numbers").gain(.8)
+  .delay(.2).room(.6)
+  .fast(.5)
+)
+
+const VOX3 = s("numbers:9")
+  .fit()          // 把人声采样对齐当前cycle时长
+  .slice(8, "[2 - 2 - 1 - 3 - - 2 1]") // 切成8份，按这个序列乱序回放
+  .cut(1)         // 防止切片重叠爆音（必加）
+  .gain(.8).delay(.2).room(.6)
+//===PAD===
+const pad1=n("7@2 6#@2")
+const pad2=n("5@2 4@2")
+const pad3=n("8@2 9@2")
+const PAD=stack(
+  cat(pad1,pad2,pad1,pad3).s("gm_synth_strings_2").scale("a3:minor")
+  .slow(1)
+  .release(.8)
+  .hpf(1500)
+  .delay(.4).room(.8)
+  .duck(1).duckattack(.02).duckdepth(.6)
+  .gain(.4)
+  
+)
+let pp1=n("7 - 7 -")
+let pp2=n("7 7 7 [7!2]")
+const P_PAD=stack(
+  cat(pp1,pp1,pp1,pp2).s("gm_synth_strings_2").scale("a4:minor")
+  .adsr(".01:.02:.5:.01")
+  .fast(2)
+  .release(.8)
+  .hpf(2000)
+  .delay(.4).room(.8)
+  .duck(1).duckattack(.02).duckdepth(.6)
+  .gain(.4)
+  
+)
+
 //===LIVE===
 
 $: arrange(
   [2,VOX1],
-  [2,SUB1],
+  [2,(BASS1)],
   [4,stack(SUB1,BASS1)],
-  [8,stack(SUB1,BASS1,DRUM1)],
-  [8,stack(SUB1,BASS1,DRUM1,VOX1)],
-  [4,stack(SUB1,BASS1)],
-  [16,stack(SUB1,BASS1,DRUM1,VOX1,LEAD1)],
+  [8,stack(SUB1,BASS1,DRUM1,PAD,VOX1.rev())],
+  [4,stack(SUB1,BASS1,DRUM1)],
+  [4,stack(SUB1,BASS1,DRUM1,P_PAD)],
+  [2,stack(PAD,VOX1.delay(.4))],
+  [2,stack(VOX2.speed(sine.range(1,0.4).slow(4)))],
+  [16,stack(SUB1,BASS1.s("z_sawtooth"),DRUM1,VOX3.delay(.8).gain(sine.range(.4,1).slow(2)),LEAD1)],
   [8,stack(SUB1,BASS1,DRUM1)]
-)
+).scope()
