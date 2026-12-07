@@ -51,6 +51,7 @@ $: await play('dark-step')
 | Death Close（120 BPM，4 组声部，sine 超低音 + supersaw） | `$: await play('death-close')` | [songs/death-close/full.js](songs/death-close/full.js) |
 | Groove Sub（120 BPM，5 轨，采样包 + 律动 subbass） | `$: await play('groove-sub')` | [songs/groove-sub/full.js](songs/groove-sub/full.js) |
 | ACID HELL（120 BPM，52 循环，8 段 arrange，5 组声部） | `$: await play('acid-hell')` | [songs/acid-hell/full.js](songs/acid-hell/full.js) |
+| Spark Bass（120 BPM，3 组声部，rumble kick + 律动 sub + supersaw 贝斯） | `$: await play('spark-bass')` | [songs/spark-bass/full.js](songs/spark-bass/full.js) |
 
 加新曲目时，在 `songs/<slug>/` 建目录、`index.js` 导出 `song`，然后往这张表加一行。
 
