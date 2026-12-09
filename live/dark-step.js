@@ -6,13 +6,14 @@
 // ============================================================
 
 const { play } = await import(
-  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.1/lib/play.js'
+  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.3/lib/play.js'
 );
 
 $: (await play('dark-step')).scope();
 
 // 只要声音不要波形：$: await play('dark-step')
 // 绕过缓存：play('dark-step', 2)  —— 第二个参数就是 ?v=
+
 
 
 
