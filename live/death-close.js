@@ -6,7 +6,7 @@
 // ============================================================
 
 const { play } = await import(
-  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.5/lib/play.js'
+  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.6/lib/play.js'
 );
 
 $: (await play('death-close'))._pianoroll();
