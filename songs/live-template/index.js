@@ -1,8 +1,9 @@
 // ============================================================
-// Live Template — 主工程（index.js）
+// Live Template — 主工程（index.js）v2
 // ------------------------------------------------------------
-// 现场模板：四条 `$:` 声部直接 stack，没有 arrange。
-// 鼓 / sub / bass / lead 常驻；pad 在原谱里是注释掉的，这里单独导出备用。
+// 现场模板：六条 `$:` 声部直接 stack，没有 arrange。
+// 每条轨道的音量都挂 slider()，在 REPL 里能直接拖（分轨版同样生效）。
+// pad 从 v2 起正式入编。
 //
 // 在 strudel.cc 里通过 play() 引入：
 //   $: await play('live-template')
@@ -10,19 +11,20 @@
 
 import { drumKit } from './drum.js';
 import { sub, bass } from './bass.js';
+import { pad } from './pad.js';
 import { lead } from './lead.js';
+import { pluck } from './pluck.js';
 
 // 138 BPM in 4/4
 setcpm(138 / 4);
 
 export const song = stack(
-  drumKit,
-  sub,
-  bass.gain(.2).delay(.2).room(.4).roomsize(2),
-  lead.gain(.2).fast(2),
+  drumKit.gain(slider(1.156, 0, 2)),
+  sub.gain(slider(1.172, 0, 2)),
+  bass.delay(.2).room(.4).roomsize(2).gain(slider(0.204, 0, 2)),
+  pad.gain(slider(0.524, 0, 2)),
+  lead.fast(1).gain(slider(2, 0, 2)),
+  pluck.gain(slider(1.024, 0, 2)),
 );
 
-// 原谱 `// $: pad.gain(.1)` 是注释掉的；想加进来就
-// `$: stack((await play('live-template')), pad(PAD))` 这样手动叠
-export { pad } from './pad.js';
 export default song;
