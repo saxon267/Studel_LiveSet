@@ -1,4 +1,4 @@
-﻿# Strudel Sheet Lib
+# Strudel Sheet Lib
 
 用 Strudel 写的曲子，按「乐器轨 → 主工程 → 现场入口」三层拆分，**不打包、不构建**，直接以 RAW 文件的方式被 [strudel.cc](https://strudel.cc) `import()` 进 REPL 播放。
 
@@ -27,7 +27,7 @@ strudel-sheet-lib/
 **① 开新会话先贴这一行**（每个会话只贴一次）
 
 ```js
-const { play } = await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.3/lib/play.js')
+const { play } = await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.4/lib/play.js')
 ```
 
 **② 想听哪首贴哪行**
@@ -53,6 +53,7 @@ $: await play('dark-step')
 | ACID HELL（120 BPM，52 循环，10 段 arrange，8 组声部） | `$: await play('acid-hell')` | [songs/acid-hell/full.js](songs/acid-hell/full.js) |
 | Spark Bass（120 BPM，3 组声部，rumble kick + 律动 sub + supersaw 贝斯） | `$: await play('spark-bass')` | [songs/spark-bass/full.js](songs/spark-bass/full.js) |
 | Broken Glass（120 BPM，4 组声部，和弦 pad + 闪烁贝斯 + 碎玻璃 pluck） | `$: await play('broken-glass')` | [songs/broken-glass/full.js](songs/broken-glass/full.js) |
+| Live Template（138 BPM，现场模板，四条 `$:` 并行 + Hydra 视觉开关） | `$: await play('live-template')` | [songs/live-template/full.js](songs/live-template/full.js) |
 
 加新曲目时，在 `songs/<slug>/` 建目录、`index.js` 导出 `song`，然后往这张表加一行。
 
@@ -77,7 +78,7 @@ hush()
 ### 通道自检
 
 ```js
-await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.3/lib/health.js')
+await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.4/lib/health.js')
 // { ready: true, repo: 'saxon267/Studel_LiveSet' }
 ```
 
@@ -93,24 +94,24 @@ await import('https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.3/lib/hea
 | `github.com/.../raw/main/...` | `text/plain` | `*` | ❌ 同上 |
 | `cdn.jsdelivr.net/gh/...@main/...` | `application/javascript` | `*` | ✅ |
 
-所以统一走 **jsDelivr**：`https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.3/songs/dark-step/drum.js`
+所以统一走 **jsDelivr**：`https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.4/songs/dark-step/drum.js`
 
 ## 缓存
 
 四层，按顺序排查：
 
 1. **浏览器模块缓存** —— 入口里的 `?v=1` 就是钥匙，改完乐谱把它加一；也可以直接写 `?v=${Date.now()}`。
-2. **jsDelivr CDN** —— `@main` 是「滑动引用」，jsDelivr 会缓存 12 小时，实测 purge 接口压不住它。所以对外发布固定用**标签**：本仓库钉在 `@v1.1.3`，不可变、立即生效、永久缓存。
+2. **jsDelivr CDN** —— `@main` 是「滑动引用」，jsDelivr 会缓存 12 小时，实测 purge 接口压不住它。所以对外发布固定用**标签**：本仓库钉在 `@v1.1.4`，不可变、立即生效、永久缓存。
 3. **发新版** —— 改完乐谱打个新标签，再把入口里的版本号换掉：
 
    ```bash
-   git tag v1.1.3 && git push origin main --tags
+   git tag v1.1.4 && git push origin main --tags
    ```
 
    然后 `@旧版本` → `@新版本`，`?v=` 归 1 重新数。
 
 4. **刚加的新文件 404** —— jsDelivr 连 404 也会缓存。新文件第一次没取到，purge 一次即可：
-   `https://purge.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.3/lib/新文件.js`
+   `https://purge.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.4/lib/新文件.js`
 
 ## 写新歌的规矩
 
