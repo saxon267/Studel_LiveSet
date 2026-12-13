@@ -1,5 +1,5 @@
 // ============================================================
-// Sonic Light（音速光线）— 单文件完整版
+// Sonic Light（音速光线）— 单文件完整版（v2）
 // 整段粘进 https://strudel.cc ，Ctrl+Enter 即可播放。
 // 分轨版在 songs/sonic-light/ 下，与这份内容等价。
 // ============================================================
@@ -29,9 +29,11 @@ const bass=(...b)=>cat(...b).scale("a2:minor").s("supersaw").fast(2)
   .lpf(sine.range(400,1600).slow(4)).lpq("<2 4 6 12>*2")
   .detune(1)
   .delay(.2).room(.2)
+  .gain(sine.range(.4,1.5).slow(4))
   
 //===PAD===
 let p1=n("0 - 7 - <0 4 6 8>")
+let p2=n("[0 7][8 9][14 7][7 0]")
 const pad=(...b)=>cat(...b).scale("a2:minor").s("gm_pad_sweep").fast(2)
   .delay(.4).room(.6)
   .duck(1).duckattack(.01).duckdepth(.8)
@@ -45,8 +47,24 @@ const pluck=(...b)=>cat(...b).scale("a3:minor").s("sawtooth").fast(2)
   .delay(.4).room(.6)
 
 //===Live===
-$: drumKit.gain(slider(1.526,0,2))
-$: sub.gain(slider(1.59,0,2))
-$: bass(b1,b2,b1,b3).gain(sine.range(.4,1.5).slow(4))
-$: pad(p1).gain(slider(0.878))
-$: pluck(plk1,plk2,plk1,plk3).gain(slider(0.798,0,2))
+// $: drumKit.gain(slider(1.526,0,2))
+// $: sub.gain(slider(1.59,0,2))
+// $: bass(b1,b2,b1,b3).gain(sine.range(.4,1.5).slow(4))
+// $: pad(p1,p2).gain(slider(0.878))
+// $: pluck(plk1,plk2,plk1,plk3).gain(slider(0.798,0,2))
+
+//===ARRANGE===
+const arr=arrange(
+  [2,pad(p1)],
+  [4,stack(pad(p1),drumKit)],
+  [4,stack(pad(p1),drumKit,sub)],
+  [8,stack(pad(p1),drumKit,sub,bass(b1))],
+  [8,stack(pad(p1,p2),drumKit,sub,bass(b1,b2))],
+  [16,stack(drumKit,sub,bass(b1,b2,b1,b3))],
+  [16,stack(drumKit,sub,bass(b1,b2,b1,b3),pluck(plk1))],
+  [4,stack(pluck(plk1,plk2))],
+  [16,stack(drumKit,sub,pad(p1,p2),pluck(plk1,plk2,plk1,plk3))],
+  [16,stack(drumKit,sub,bass(b1,b2,b1,b3),pad(p1,p2),pluck(plk1,plk2,plk1,plk3))],
+)
+
+$: arr.scope()

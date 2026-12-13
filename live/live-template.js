@@ -7,7 +7,7 @@
 await initHydra();
 
 const { play } = await import(
-  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.7/lib/play.js'
+  'https://cdn.jsdelivr.net/gh/saxon267/Studel_LiveSet@v1.1.8/lib/play.js'
 );
 
 $: await play('live-template');
